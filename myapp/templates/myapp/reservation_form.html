@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Restaurant reservation</title></head>
+<body>
+  <h1>Reserve at restaurant {{ restaurant_id }}</h1>
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label>Date <input type="date" name="reservation_date" value="{{ reservation_date|default:'' }}" required></label>
+    <label>Time <input type="time" name="time_slot" value="{{ time_slot|default:'' }}" required></label>
+    <button type="submit">Reserve</button>
+  </form>
+</body>
+</html>
